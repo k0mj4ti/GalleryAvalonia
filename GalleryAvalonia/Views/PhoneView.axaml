@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GalleryAvalonia.PaintingDisplay">
+	
+	<Grid Background="Orange" HorizontalAlignment="Center" VerticalAlignment="Center">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="Auto"/>
+		</Grid.ColumnDefinitions>
+
+		<TextBlock Grid.Row="0" Grid.Column="0" Text="Name:" Margin="5" HorizontalAlignment="Right"/>
+		<Image Grid.Row="0" Grid.Column="1" Source="{Binding CardImage}" Width="150" Height="150" HorizontalAlignment="Center"/>
+
+		<TextBlock Grid.Row="1" Grid.Column="0" Text="Creator:" Margin="5" HorizontalAlignment="Right"/>
+		<TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Creator}" Margin="5" HorizontalAlignment="Center"/>
+
+		<TextBlock Grid.Row="2" Grid.Column="0" Text="Condition:" Margin="5" HorizontalAlignment="Right"/>
+		<TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Condition}" Margin="5" HorizontalAlignment="Center"/>
+
+		<TextBlock Grid.Row="3" Grid.Column="0" Text="Price:" Margin="5" HorizontalAlignment="Right"/>
+		<TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Price}" Margin="5" HorizontalAlignment="Center"/>
+	</Grid>
+</UserControl>

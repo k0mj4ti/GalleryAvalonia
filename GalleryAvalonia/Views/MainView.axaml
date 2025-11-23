@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:GalleryAvalonia.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GalleryAvalonia.Views.MainView"
+             xmlns:local="using:GalleryAvalonia">
+
+
+     <Grid Background="Orange">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="*"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="*"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+	
+		<ItemsControl  ItemsSource="{Binding Paintings}" Grid.Row="0" Grid.ColumnSpan="2">
+			<ItemsControl.ItemTemplate>
+				<DataTemplate>
+					<Border Padding="20">
+						<local:PaintingDisplay/>
+					</Border>
+				</DataTemplate>
+			</ItemsControl.ItemTemplate>
+		</ItemsControl>
+
+		<Label Grid.Row="1" Grid.ColumnSpan="2" Content="{Binding PaintingNumber}" HorizontalAlignment="Center" FontSize="16" Margin="0,10"/>
+		<Button Grid.Row="2" Grid.Column="0" Content="Previous" Command="{Binding Previous}" IsEnabled="{Binding NotFirst}" HorizontalAlignment="Center" Width="100" Margin="5"/>
+		<Button Grid.Row="2" Grid.Column="1" Content="Next" Command="{Binding Next}" IsEnabled="{Binding NotLast}" HorizontalAlignment="Center" Width="100" Margin="5"/>
+
+     </Grid>
+ </UserControl>
